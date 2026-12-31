@@ -1,0 +1,12 @@
+{
+  "slug": "reading-city-trees-1",
+  "title": "Reading Practice: City Trees",
+  "skill": "READING", "examType": "ACADEMIC", "durationMin": 20,
+  "source": "original", "license": "CC BY 4.0",
+  "passage": "Cities around the world are planting more trees along streets and in small parks. Research shows that a single mature tree can cool the air around it, clean dust from the air, and give people a calmer place to walk. In Dhaka, where summer heat is intense, shaded footpaths encourage people to walk short distances instead of taking a rickshaw or car. However, planting is only the first step. Young trees need water during dry months and protection from damage. Cities that succeed usually involve local residents, who help care for trees near their homes and report problems early.",
+  "questions": [
+    { "type": "mcq", "prompt": "What is one benefit of a mature tree mentioned in the passage?", "options": ["It increases traffic", "It cools nearby air", "It removes footpaths", "It stops all dust"], "answer": "It cools nearby air", "explanation": "The passage says a mature tree can cool the air around it.", "explanationBn": "প্যাসেজে বলা হয়েছে বড় গাছ আশেপাশের বাতাস ঠান্ডা করে।" },
+    { "type": "tfng", "prompt": "Planting trees is the only step a city needs. (TRUE/FALSE/NOT GIVEN)", "options": ["TRUE", "FALSE", "NOT GIVEN"], "answer": "FALSE", "explanation": "Planting is only the first step; young trees also need water and protection.", "explanationBn": "গাছ লাগানো শুধু প্রথম ধাপ; পানি ও যত্নও লাগে।" },
+    { "type": "mcq", "prompt": "Who helps successful cities care for trees?", "options": ["Only tourists", "Local residents", "Car drivers", "Nobody"], "answer": "Local residents", "explanation": "Successful cities involve local residents.", "explanationBn": "সফল শহরগুলো স্থানীয় বাসিন্দাদের যুক্ত করে।" }
+  ]
+}
