@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Check, Flame, Target, Trophy } from "lucide-react";
+import { Check, Languages, MonitorPlay, Wallet } from "lucide-react";
 
 export function AuthShell({ title, sub, children, footer }: {
   title: string; sub: string; children: React.ReactNode; footer: React.ReactNode;
@@ -10,7 +10,7 @@ export function AuthShell({ title, sub, children, footer }: {
         <div className="hero-grid absolute inset-0" aria-hidden />
         <div className="relative">
           <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-lg font-black text-pine-900">O</span>
-          <h2 className="mt-6 text-3xl font-black leading-tight">Your band 7.5<br />starts free.</h2>
+          <h2 className="mt-6 text-3xl font-black leading-tight">Your IELTS journey<br />starts free.</h2>
           <ul className="mt-6 space-y-3.5 text-sm text-emerald-100/90">
             {["Unlimited mocks & drills — no coins", "AI Writing & Speaking feedback", "Bangla explanations for every answer", "Study plan built around your exam date"].map((t) => (
               <li key={t} className="flex gap-2.5"><Check size={17} className="shrink-0 text-amber-300" />{t}</li>
@@ -18,9 +18,9 @@ export function AuthShell({ title, sub, children, footer }: {
           </ul>
           <div className="mt-8 grid grid-cols-3 gap-2.5 text-center">
             {[
-              { icon: Target, v: "7.5", l: "target" },
-              { icon: Flame, v: "6", l: "day streak" },
-              { icon: Trophy, v: "#128", l: "league rank" },
+              { icon: Wallet, v: "৳0", l: "forever" },
+              { icon: MonitorPlay, v: "4", l: "skills" },
+              { icon: Languages, v: "EN+BN", l: "explanations" },
             ].map(({ icon: Icon, v, l }) => (
               <div key={l} className="rounded-2xl bg-white/10 p-3 ring-1 ring-white/10">
                 <Icon size={16} className="mx-auto text-amber-300" />
@@ -28,7 +28,6 @@ export function AuthShell({ title, sub, children, footer }: {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[11px] text-emerald-100/55">Demo numbers — your real progress starts after sign-up.</p>
         </div>
       </div>
       <div className="p-7 sm:p-9">

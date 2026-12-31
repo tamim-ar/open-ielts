@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard, CalendarRange, MonitorPlay, Dumbbell, PenLine, Mic, BookA,
-  Trophy, LibraryBig, HeartHandshake, UserRound, ShieldCheck, Search, Flame, Zap, Target, Play,
+  Trophy, LibraryBig, HeartHandshake, UserRound, ShieldCheck, Search, Play,
 } from "lucide-react";
 import { AuthButton } from "@/components/auth-button";
 
@@ -55,17 +55,10 @@ export function Shell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="mt-auto space-y-3 pt-6">
           <div className="rounded-3xl bg-white/10 p-4 ring-1 ring-white/10">
-            <div className="flex items-center justify-between">
-              <p className="text-xs font-bold uppercase tracking-wide text-emerald-200">Daily goal</p>
-              <span className="chip bg-amber-400/20 text-amber-200"><Flame size={12} /> 6 days</span>
-            </div>
-            <p className="mt-1.5 text-lg font-extrabold">18 <span className="text-sm font-medium text-emerald-100/70">/ 30 min</span></p>
-            <div className="mt-2 h-2 overflow-hidden rounded-full bg-white/15">
-              <div className="h-full w-3/5 rounded-full bg-gradient-to-r from-amber-300 to-amber-500" />
-            </div>
-            <p className="mt-2.5 flex items-center gap-1.5 text-xs text-emerald-100/80"><Zap size={13} className="text-amber-300" /> 1,240 XP · Level 5</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-emerald-200">Free forever</p>
+            <p className="mt-1.5 text-sm leading-6 text-emerald-100/85">Unlimited practice. Your real progress appears after you sign in and complete onboarding.</p>
+            <Link href="/onboarding" className="btn mt-3 w-full bg-amber-400 text-pine-950">Complete onboarding</Link>
           </div>
-          <p className="px-1 text-center text-[11px] text-emerald-100/50">Demo progress until account data syncs</p>
         </div>
       </aside>
 
@@ -79,9 +72,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
                 className="w-full rounded-full border border-zinc-200 bg-white/90 py-2.5 pl-10 pr-4 text-sm placeholder:text-zinc-400 focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-600/10" />
             </label>
             <span className="chip hidden bg-emerald-600 text-white xl:inline-flex">FREE FOREVER</span>
-            <span className="chip hidden bg-amber-100 text-amber-800 sm:inline-flex"><Target size={13} /> Target 7.5</span>
-            <span className="chip hidden bg-orange-100 text-orange-800 md:inline-flex"><Flame size={13} /> 6</span>
-            <span className="chip hidden bg-violet-100 text-violet-800 md:inline-flex"><Zap size={13} /> 1,240 XP</span>
             <div className="ml-auto flex items-center gap-2">
               <Link href="/mock" className="btn hidden bg-pine-900 text-white sm:inline-flex"><Play size={15} /> Start mock</Link>
               <AuthButton />

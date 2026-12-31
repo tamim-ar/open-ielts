@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, BookOpenCheck, Clock3, Headphones, Mic, PenLine, Target } from "lucide-react";
+import { ArrowRight, BookOpenCheck, Clock3, Headphones, Mic, PenLine } from "lucide-react";
 import { drills, skills } from "@/lib/content";
-import { DemoBadge, PageHead, Progress, SectionTitle } from "@/components/ui";
+import { PageHead, SectionTitle } from "@/components/ui";
 
 const filters = ["All", "Listening", "Reading", "Writing", "Speaking", "Drills"];
 const icons = [Headphones, BookOpenCheck, PenLine, Mic];
@@ -16,7 +16,7 @@ export default function Practice() {
     <div className="space-y-8">
       <PageHead title="Practice library"
         sub="Every test free. Every drill unlimited. Practice mode with explanations, or exam mode with a timer."
-        action={<DemoBadge />} />
+ />
       <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0" role="tablist" aria-label="Filter practice">
         {filters.map((f) => (
           <button key={f} role="tab" aria-selected={filter === f} onClick={() => setFilter(f)}
@@ -34,13 +34,12 @@ export default function Practice() {
               <Link key={s.slug} href={s.href} className="card card-hover group p-5">
                 <div className="flex items-start justify-between">
                   <span className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${s.grad} text-white shadow-lg`}><Icon size={22} /></span>
-                  <span className={`chip ${s.color}`}>Band {s.band.toFixed(1)}</span>
+                  <span className={`chip ${s.color}`}>Free</span>
                 </div>
                 <h2 className="mt-4 text-lg font-extrabold">{s.name}</h2>
                 <p className="mt-1 text-sm leading-6 text-zinc-600">{s.desc}</p>
-                <div className="mt-4"><Progress value={s.progress} bar={s.bar} h="h-2" /></div>
                 <p className="mt-2.5 flex justify-between text-xs text-zinc-500">
-                  <span>{s.tests} tests · free</span>
+                  <span>No attempts yet · free</span>
                   <span className="flex items-center gap-1 font-semibold text-emerald-700">Open <ArrowRight size={13} /></span>
                 </p>
               </Link>
@@ -51,7 +50,7 @@ export default function Practice() {
 
       <section className="card p-6">
         <SectionTitle>Question-type drills</SectionTitle>
-        <p className="mt-1 text-sm text-zinc-600">Attack your weak type directly, with English + Bangla explanations. Accuracy shown is demo data.</p>
+        <p className="mt-1 text-sm text-zinc-600">Attack a question type directly, with English + Bangla explanations. Your accuracy appears after saved attempts.</p>
         <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {shownDrills.map((d) => (
             <Link key={d.name} href="/practice/reading"
@@ -62,12 +61,8 @@ export default function Practice() {
               </div>
               <p className="mt-2 flex flex-wrap gap-2 text-xs text-zinc-500">
                 <span className="chip bg-white ring-1 ring-zinc-200">{d.skill}</span>
-                <span className="chip bg-white ring-1 ring-zinc-200"><Clock3 size={12} /> {d.mins} min</span>
-                <span className={`chip ${d.acc < 65 ? "bg-rose-100 text-rose-800" : "bg-emerald-100 text-emerald-800"}`}>
-                  <Target size={12} /> {d.acc}% accuracy
-                </span>
+                <span className="chip bg-white ring-1 ring-zinc-200"><Clock3 size={12} /> {d.mins} min</span><span className="chip bg-white ring-1 ring-zinc-200">No attempts yet</span>
               </p>
-              <div className="mt-3"><Progress value={d.acc} bar={d.acc < 65 ? "bg-rose-500" : "bg-emerald-500"} h="h-1.5" /></div>
             </Link>
           ))}
         </div>

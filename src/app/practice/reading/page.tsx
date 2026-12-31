@@ -14,7 +14,7 @@ export default function ReadingPractice() {
     <div className="space-y-6">
       <div className="fade-up flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="chip bg-emerald-100 text-emerald-800"><BookOpenCheck size={13} /> Reading · Practice mode</p>
+          <p className="chip bg-emerald-100 text-emerald-800"><BookOpenCheck size={13} /> Reading · Sample test · Practice mode</p>
           <h1 className="mt-2.5 text-3xl font-black tracking-tight">{sampleReading.title}</h1>
         </div>
         <span className="chip bg-white px-3.5 py-2 ring-1 ring-zinc-200"><Clock3 size={14} className="text-emerald-700" /> {sampleReading.durationMin} min suggested</span>

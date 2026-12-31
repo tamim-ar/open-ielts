@@ -1,9 +1,9 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
-import { CheckCircle2, Clock3, MonitorPlay, Play, RotateCcw } from "lucide-react";
+import { Clock3, MonitorPlay, Play } from "lucide-react";
 import { mocks } from "@/lib/content";
-import { DemoBadge, PageHead, Progress } from "@/components/ui";
+import { PageHead } from "@/components/ui";
 
 export default function Mock() {
   const [type, setType] = useState<"Academic" | "General Training">("Academic");
@@ -14,7 +14,6 @@ export default function Mock() {
         sub="Computer-delivered format · Listening + Reading + Writing + Speaking · unlimited attempts, instant band estimate."
         action={
           <div className="flex items-center gap-2">
-            <DemoBadge />
             <div className="flex rounded-full bg-white p-1 ring-1 ring-zinc-200" role="tablist" aria-label="Exam type">
               {(["Academic", "General Training"] as const).map((t) => (
                 <button key={t} role="tab" aria-selected={type === t} onClick={() => setType(t)}
@@ -33,31 +32,22 @@ export default function Mock() {
               <p className="mt-1 flex items-center gap-1.5 text-sm text-white/85"><Clock3 size={14} /> {m.mins} min · {m.level}</p>
             </div>
             <div className="p-5">
-              {m.done ? (
-                <p className="flex items-center gap-1.5 text-sm"><CheckCircle2 size={16} className="text-emerald-600" /> Completed · Best <b>Band {m.best?.toFixed(1)}</b></p>
-              ) : m.progress > 0 ? (
-                <div>
-                  <p className="flex justify-between text-sm"><span>In progress</span><b>{m.progress}%</b></p>
-                  <div className="mt-2"><Progress value={m.progress} bar="bg-amber-500" h="h-2" /></div>
-                </div>
-              ) : (
-                <p className="text-sm text-zinc-600">Not attempted yet</p>
-              )}
+              <p className="text-sm text-zinc-600">Not attempted yet</p>
               <div className="mt-3 flex gap-1.5 text-[11px] font-semibold text-zinc-500">
                 {["Listening", "Reading", "Writing", "Speaking"].map((s) => (
                   <span key={s} className="rounded-full bg-zinc-100 px-2 py-1">{s}</span>
                 ))}
               </div>
               <Link href="/practice/reading" className="btn mt-4 w-full bg-amber-400 text-pine-950">
-                {m.done ? <><RotateCcw size={15} /> Retake free</> : <><Play size={15} /> {m.progress > 0 ? "Continue free" : "Start free"}</>}
+                <Play size={15} /> Start free
               </Link>
             </div>
           </article>
         ))}
       </section>
       <p className="text-sm leading-6 text-zinc-500">
-        Original tests written for Open IELTS (CC BY) — never copied from books. New mocks are added by community
-        contributors after review. Progress and best bands above are demo data.
+        Mock catalog — original tests written for Open IELTS (CC BY), never copied from books. New mocks are added by
+        community contributors after review. Your best bands will appear here from saved attempts.
       </p>
     </div>
   );

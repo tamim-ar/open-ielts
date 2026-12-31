@@ -4,8 +4,9 @@ import { ShieldAlert, Users, BookOpenCheck, ClipboardList, Inbox } from "lucide-
 import { getDb } from "@/db";
 import { attempts, contributions, tests, users } from "@/db/schema";
 import { getCurrentProfile } from "@/lib/profile";
-import { DemoBadge, PageHead, SectionTitle } from "@/components/ui";
-import { changeRole, reviewContribution } from "./actions";
+import { PageHead, SectionTitle } from "@/components/ui";
+import { DeleteUserButton } from "@/components/delete-user-button";
+import { changeRole, deleteUser, reviewContribution } from "./actions";
 export const dynamic = "force-dynamic";
 
 const ROLES = ["STUDENT", "CONTRIBUTOR", "REVIEWER", "ADMIN"] as const;
@@ -44,7 +45,7 @@ export default async function AdminPage() {
   ];
   return (
     <div className="space-y-6">
-      <PageHead title="Admin panel" sub={`Signed in as ${me.email} · ADMIN`} action={!db ? <DemoBadge label="No database" /> : undefined} />
+      <PageHead title="Admin panel" sub={`Signed in as ${me.email} · ADMIN`} action={!db ? <span className="chip bg-rose-100 text-rose-800 ring-1 ring-rose-200">No database</span> : undefined} />
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {cards.map(({ icon: Icon, label, value, sub }) => (
           <div key={label} className="card p-5">
@@ -58,10 +59,15 @@ export default async function AdminPage() {
 
       <section className="card overflow-x-auto p-6">
         <SectionTitle>Users &amp; roles</SectionTitle>
+        <p className="mt-1.5 text-sm leading-6 text-zinc-500">
+          Change a role with the dropdown + <b>Save role</b>. <b>Delete</b> removes the app profile and all their
+          attempts, answers, vocabulary progress and contributions. Their Neon Auth login account remains —
+          if they sign in again, a fresh STUDENT profile is created (ADMIN only if in ADMIN_EMAILS).
+        </p>
         {userRows.length === 0 ? <p className="mt-3 text-sm text-zinc-500">No users yet{db ? "" : " (DATABASE_URL not set)"}.</p> : (
-          <table className="mt-4 w-full min-w-[640px] text-left text-sm">
+          <table className="mt-4 w-full min-w-[820px] text-left text-sm">
             <thead><tr className="text-xs uppercase tracking-wide text-zinc-500">
-              <th className="py-2 pr-3">User</th><th className="py-2 pr-3">Role</th><th className="py-2 pr-3">Target</th><th className="py-2 pr-3">XP</th><th className="py-2">Change role</th>
+              <th className="py-2 pr-3">User</th><th className="py-2 pr-3">Role</th><th className="py-2 pr-3">Target</th><th className="py-2 pr-3">XP</th><th className="py-2 pr-3">Change role</th><th className="py-2">Delete user</th>
             </tr></thead>
             <tbody>
               {userRows.map((u) => (
@@ -71,15 +77,21 @@ export default async function AdminPage() {
                   <td className="py-3 pr-3">{u.targetBand?.toFixed(1) ?? "—"}</td>
                   <td className="py-3 pr-3">{u.xp.toLocaleString()}</td>
                   <td className="py-3">
-                    {u.id === me.id ? <span className="text-xs text-zinc-400">cannot demote self</span> : (
-                      <form action={changeRole} className="flex gap-2">
+                    {u.id === me.id ? <span className="text-xs text-zinc-400">your role (cannot change self)</span> : (
+                      <form action={changeRole} className="flex items-center gap-2">
                         <input type="hidden" name="userId" value={u.id} />
-                        <select name="role" defaultValue={u.role} className="input py-1.5">
+                        <label className="sr-only" htmlFor={`role-${u.id}`}>Role for {u.email}</label>
+                        <select id={`role-${u.id}`} name="role" defaultValue={u.role} className="input py-1.5">
                           {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
                         </select>
-                        <button className="btn bg-pine-900 px-4 py-1.5 text-white">Save</button>
+                        <button className="btn bg-pine-900 px-4 py-1.5 text-white">Save role</button>
                       </form>
                     )}
+                  </td>
+                  <td className="py-3">
+                    {u.id === me.id
+                      ? <span className="text-xs text-zinc-400">cannot delete self</span>
+                      : <DeleteUserButton userId={u.id} email={u.email} action={deleteUser} />}
                   </td>
                 </tr>
               ))}

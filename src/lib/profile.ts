@@ -17,7 +17,7 @@ export function isAdminEmail(email?: string | null) {
 /**
  * Current signed-in user's app profile, created on first visit.
  * users.id = Neon Auth user id. Returns null when signed out,
- * DATABASE_URL is missing, or the DB is unreachable (demo mode).
+ * DATABASE_URL is missing, or the DB is unreachable (signed-out / no-DB state).
  * ADMIN_EMAILS (comma-separated env) always grants ADMIN.
  * If no ADMIN_EMAILS is set, the very first user becomes ADMIN.
  */

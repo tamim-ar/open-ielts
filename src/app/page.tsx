@@ -4,7 +4,10 @@ import {
   Mic, MonitorPlay, PenLine, Sparkles, Target, Trophy, Wallet,
 } from "lucide-react";
 import { skills } from "@/lib/content";
-import { BandGauge, DemoBadge, Progress, SectionTitle, TaskList, WeekChart } from "@/components/ui";
+import { BandGauge, EmptyState, Progress, SectionTitle, TaskList, WeekChart } from "@/components/ui";
+import { getCurrentProfile } from "@/lib/profile";
+import { getUserStats } from "@/lib/stats";
+export const dynamic = "force-dynamic";
 
 const skillIcons = [Headphones, BookOpenCheck, PenLine, Mic];
 const features = [
@@ -27,7 +30,9 @@ const faqs = [
   ["Academic or General Training?", "Both. Pick your exam type in your profile and the plan, mocks and drills adapt."],
 ];
 
-export default function Home() {
+export default async function Home() {
+  const profile = await getCurrentProfile();
+  const stats = await getUserStats(profile?.id);
   return (
     <div className="space-y-10">
       <section className="fade-up relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-pine-950 via-pine-900 to-emerald-800 p-6 text-white shadow-2xl shadow-pine-900/25 sm:p-10">
@@ -54,32 +59,36 @@ export default function Home() {
               ))}
             </ul>
             <div className="mt-8 grid max-w-lg grid-cols-3 gap-3 text-center">
-              {[["300+", "practice tests"], ["240", "vocab topics"], ["52", "grammar lessons"]].map(([n, l]) => (
+              {[["4", "skills"], ["12", "drill types"], ["৳0", "forever"]].map(([n, l]) => (
                 <div key={l} className="rounded-2xl bg-white/10 p-3.5 ring-1 ring-white/10 backdrop-blur">
                   <p className="text-2xl font-black">{n}</p><p className="text-xs text-emerald-100/80">{l}</p>
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-[11px] text-emerald-100/60">Library goals — original content is added by contributors after review.</p>
+            <p className="mt-3 text-[11px] text-emerald-100/60">Original content is added by contributors after review.</p>
           </div>
           <div className="relative hidden lg:col-span-2 lg:block">
             <div className="animate-float rounded-[2rem] bg-white p-6 text-zinc-900 shadow-2xl">
               <div className="flex items-center justify-between">
-                <p className="font-extrabold">Your band journey</p><DemoBadge />
+                <p className="font-extrabold">Your band journey</p>
               </div>
-              <div className="mt-2"><BandGauge /></div>
+              <div className="mt-2"><BandGauge band={stats.avgBand} target={profile?.targetBand ?? null} /></div>
               <div className="mt-4 space-y-3">
                 {skills.map((s) => (
                   <div key={s.slug} className="flex items-center gap-3 text-sm">
                     <span className="w-20 font-medium">{s.name}</span>
-                    <span className="flex-1"><Progress value={s.progress} bar={s.bar} h="h-2" /></span>
-                    <b>{s.band.toFixed(1)}</b>
+                    <span className="flex-1"><Progress value={stats.bySkill[s.slug]?.avgBand != null ? (stats.bySkill[s.slug]!.avgBand! / 9) * 100 : 0} bar={s.bar} h="h-2" /></span>
+                    <b>{stats.bySkill[s.slug]?.avgBand != null ? stats.bySkill[s.slug]!.avgBand!.toFixed(1) : "—"}</b>
                   </div>
                 ))}
               </div>
-              <p className="mt-4 flex items-center gap-2 rounded-2xl bg-amber-50 p-3 text-sm text-amber-900">
-                <Flame size={16} className="shrink-0 text-orange-500" /> 6-day streak — one Writing task keeps it alive.
-              </p>
+              {profile ? (
+                <p className="mt-4 flex items-center gap-2 rounded-2xl bg-amber-50 p-3 text-sm text-amber-900">
+                  <Flame size={16} className="shrink-0 text-orange-500" /> {profile.streakDays}-day streak · {profile.xp.toLocaleString()} XP · {stats.totalAttempts} attempts
+                </p>
+              ) : (
+                <Link href="/auth/sign-up" className="mt-4 block rounded-2xl bg-amber-50 p-3 text-sm font-semibold text-amber-900">No attempts yet — create a free account to track your progress →</Link>
+              )}
             </div>
           </div>
         </div>
@@ -94,13 +103,13 @@ export default function Home() {
               <Link key={s.slug} href={s.href} className="card card-hover fade-up group p-5" style={{ animationDelay: `${i * 70}ms` }}>
                 <div className="flex items-start justify-between">
                   <span className={`grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br ${s.grad} text-white shadow-lg`}><Icon size={22} /></span>
-                  <span className="chip bg-zinc-100 text-zinc-700">Band {s.band.toFixed(1)}</span>
+                  <span className="chip bg-zinc-100 text-zinc-700">{stats.bySkill[s.slug]?.attempts ? `${stats.bySkill[s.slug]!.attempts} attempts` : "No attempts yet"}</span>
                 </div>
                 <h3 className="mt-4 text-lg font-extrabold">{s.name}</h3>
                 <p className="mt-1 text-sm leading-6 text-zinc-600">{s.desc}</p>
-                <div className="mt-4"><Progress value={s.progress} bar={s.bar} h="h-2" /></div>
+                <div className="mt-4"><Progress value={stats.bySkill[s.slug]?.avgBand != null ? (stats.bySkill[s.slug]!.avgBand! / 9) * 100 : 0} bar={s.bar} h="h-2" /></div>
                 <p className="mt-2.5 flex justify-between text-xs text-zinc-500">
-                  <span>{s.tests} tests · free</span>
+                  <span>Free · unlimited</span>
                   <span className="font-semibold text-emerald-700 group-hover:underline">Start →</span>
                 </p>
               </Link>
@@ -112,16 +121,16 @@ export default function Home() {
       <section className="grid gap-4 lg:grid-cols-5">
         <div className="card p-6 lg:col-span-3">
           <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-extrabold">Today&apos;s tasks</h2>
-            <span className="flex gap-2"><DemoBadge /><Link href="/study-plan" className="chip bg-emerald-100 text-emerald-800">Study plan</Link></span>
+            <h2 className="text-lg font-extrabold">Suggested tasks</h2>
+            <Link href="/study-plan" className="chip bg-emerald-100 text-emerald-800">Study plan</Link>
           </div>
           <div className="mt-4"><TaskList /></div>
         </div>
         <div className="card p-6 lg:col-span-2">
-          <div className="flex items-center justify-between"><h2 className="text-lg font-extrabold">This week</h2><DemoBadge /></div>
-          <div className="mt-3"><WeekChart /></div>
+          <div className="flex items-center justify-between"><h2 className="text-lg font-extrabold">Attempts this week</h2></div>
+          <div className="mt-3"><WeekChart data={stats.last7Days} /></div>
           <p className="mt-2 flex items-center gap-2 text-sm text-zinc-600">
-            <Target size={15} className="text-emerald-700" /> 200 minutes practiced · <Flame size={15} className="text-orange-500" /> 6-day streak
+            <Target size={15} className="text-emerald-700" /> {stats.totalAttempts} attempts total · <Flame size={15} className="text-orange-500" /> {profile?.streakDays ?? 0}-day streak
           </p>
         </div>
       </section>
