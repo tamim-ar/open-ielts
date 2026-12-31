@@ -1,2 +1,5 @@
 @import "tailwindcss";
-body { @apply bg-white text-zinc-900 antialiased; }
+body { @apply bg-[#f6f7f4] text-zinc-900 antialiased; }
+.card { @apply rounded-3xl border border-zinc-200/80 bg-white shadow-[0_2px_20px_rgba(0,0,0,0.04)]; }
+.btn { @apply inline-flex items-center justify-center rounded-full px-5 py-2.5 text-sm font-semibold transition hover:opacity-90; }
+.chip { @apply inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold; }
