@@ -7,8 +7,6 @@ import {
   Trophy, LibraryBig, HeartHandshake, UserRound, ShieldCheck, Search, Play,
 } from "lucide-react";
 import { AuthButton } from "@/components/auth-button";
-import { GITHUB_REPO, GithubIcon, StarOnGithub } from "@/components/github";
-import { Star } from "lucide-react";
 
 const nav = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
@@ -69,10 +67,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
             <p className="mt-1.5 text-sm leading-6 text-emerald-100/85">Unlimited practice. Your real progress appears after you sign in and complete onboarding.</p>
             <Link href="/onboarding" className="btn mt-3 w-full bg-amber-400 text-pine-950">Complete onboarding</Link>
           </div>
-          <div className="flex gap-2 text-sm font-semibold">
-            <StarOnGithub className="btn flex-1 bg-white text-pine-950" />
-            <Link href="/contribute" className="btn flex-1 bg-white/10 text-white ring-1 ring-white/20">Contribute</Link>
-          </div>
         </div>
       </aside>
 
@@ -87,12 +81,6 @@ export function Shell({ children }: { children: React.ReactNode }) {
             </label>
             <span className="chip hidden bg-emerald-600 text-white xl:inline-flex">FREE FOREVER</span>
             <div className="ml-auto flex items-center gap-2">
-              <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer"
-                aria-label="Star Open IELTS on GitHub (opens in a new tab)"
-                className="btn bg-white text-zinc-900 ring-1 ring-zinc-200">
-                <GithubIcon size={16} /><Star size={14} className="text-amber-500" aria-hidden />
-                <span className="hidden sm:inline">Star</span>
-              </a>
               <Link href="/mock" className="btn hidden bg-pine-900 text-white sm:inline-flex"><Play size={15} /> Start mock</Link>
               <AuthButton />
             </div>
@@ -102,10 +90,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <main className="px-4 pb-28 pt-6 sm:px-8 sm:pt-8 lg:pb-10">{children}</main>
         <footer className="hidden px-8 pb-8 text-xs leading-5 text-zinc-500 lg:block">
           Not affiliated with IELTS, British Council, IDP or Cambridge. IELTS is a trademark of its owners.
-          Original content CC BY · Code MIT · Built in the open on{" "}
-          <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 hover:underline">
-            GitHub — tamim-ar/open-ielts
-          </a>{" "}· <Link href="/contribute" className="font-semibold text-emerald-700 hover:underline">Contribute</Link>
+          Original content CC BY · Code MIT
         </footer>
       </div>
 

@@ -7,7 +7,6 @@ import { skills } from "@/lib/content";
 import { BandGauge, EmptyState, Progress, SectionTitle, TaskList, WeekChart } from "@/components/ui";
 import { getCurrentProfile } from "@/lib/profile";
 import { getUserStats } from "@/lib/stats";
-import { GITHUB_ISSUES, StarOnGithub } from "@/components/github";
 export const dynamic = "force-dynamic";
 
 const skillIcons = [Headphones, BookOpenCheck, PenLine, Mic];
@@ -53,7 +52,6 @@ export default async function Home() {
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/dashboard" className="btn bg-amber-400 px-6 py-3 text-pine-950 shadow-lg shadow-amber-500/30">Open dashboard <ArrowRight size={16} /></Link>
               <Link href="/practice/reading" className="btn bg-white/10 px-6 py-3 text-white ring-1 ring-white/30">Try a reading test</Link>
-              <StarOnGithub className="btn bg-white px-6 py-3 text-zinc-900" />
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-emerald-100/85">
               {["No card required", "Guest practice", "Academic + General"].map((t) => (
@@ -171,8 +169,6 @@ export default async function Home() {
           <p className="mt-2 leading-7 text-zinc-600">Built in the open by learners and teachers. If something is missing, you can contribute it.</p>
           <div className="mt-4 flex flex-wrap gap-2">
             <Link href="/contribute" className="btn bg-pine-900 text-white">Contribute content</Link>
-            <StarOnGithub className="btn bg-white text-zinc-900 ring-1 ring-zinc-200" />
-            <a href={GITHUB_ISSUES} target="_blank" rel="noopener noreferrer" className="btn bg-white text-zinc-900 ring-1 ring-zinc-200">Open an issue</a>
           </div>
         </div>
         <div className="space-y-3 lg:col-span-3">
