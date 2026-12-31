@@ -19,8 +19,8 @@ const nav = [
   { name: "Resources", href: "/resources", icon: LibraryBig },
   { name: "Contribute", href: "/contribute", icon: HeartHandshake },
   { name: "Profile", href: "/profile", icon: UserRound },
-  { name: "Admin", href: "/admin", icon: ShieldCheck },
 ];
+const adminNavItem = { name: "Admin", href: "/admin", icon: ShieldCheck };
 const mobileNav = [nav[0], nav[2], nav[3], nav[4], nav[6]];
 
 function Logo({ dark = false }: { dark?: boolean }) {
@@ -35,7 +35,8 @@ function Logo({ dark = false }: { dark?: boolean }) {
   );
 }
 
-export function Shell({ children }: { children: React.ReactNode }) {
+export function Shell({ children, isAdmin = false }: { children: React.ReactNode; isAdmin?: boolean }) {
+  const visibleNav = isAdmin ? [...nav, adminNavItem] : nav;
   const path = usePathname();
   const active = (href: string) => path === href || path.startsWith(href + "/");
   return (
@@ -44,7 +45,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
         <Logo />
         <p className="mb-2 mt-8 px-3 text-[11px] font-bold uppercase tracking-[.14em] text-emerald-200/60">Learn</p>
         <nav className="space-y-1 text-sm" aria-label="Primary">
-          {nav.map(({ name, href, icon: Icon }) => (
+          {visibleNav.map(({ name, href, icon: Icon }) => (
             <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}
               className={`relative flex items-center gap-3 rounded-2xl px-3 py-2.5 font-medium transition ${active(href) ? "bg-white text-pine-900 shadow-lg" : "text-emerald-50/85 hover:bg-white/10 hover:text-white"}`}>
               <Icon size={18} className={active(href) ? "text-emerald-700" : "text-emerald-300/80"} />
