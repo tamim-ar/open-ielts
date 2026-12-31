@@ -2,6 +2,8 @@ import Link from "next/link";
 import { CalendarDays, Flame, Lightbulb, Medal, Target, TrendingUp, Zap } from "lucide-react";
 import { leaders, skills } from "@/lib/content";
 import { BandGauge, DemoBadge, Progress, SectionTitle, TaskList, WeekChart } from "@/components/ui";
+import { getCurrentProfile, profileComplete } from "@/lib/profile";
+export const dynamic = "force-dynamic";
 
 const stats = [
   { icon: Target, label: "Estimated band", value: "6.5", sub: "Target 7.5 · +1.0 to go", cls: "bg-emerald-100 text-emerald-800" },
@@ -11,22 +13,37 @@ const stats = [
 ];
 const consistency = [1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 1, 1];
 
-export default function Dashboard() {
+export default async function Dashboard() {
+  const profile = await getCurrentProfile();
+  const complete = profileComplete(profile);
+  const daysLeft = profile?.examDate ? Math.max(0, Math.ceil((new Date(profile.examDate).getTime() - Date.now()) / 86400000)) : null;
+  const liveStats = profile ? [
+    { icon: Target, label: "Target band", value: profile.targetBand?.toFixed(1) ?? "—", sub: complete ? `${profile.examType === "ACADEMIC" ? "Academic" : "General Training"} · ${profile.dailyMinutes} min/day` : "Finish onboarding to set target", cls: "bg-emerald-100 text-emerald-800" },
+    { icon: Flame, label: "Streak", value: `${profile.streakDays} days`, sub: "Keep it going", cls: "bg-orange-100 text-orange-800" },
+    { icon: Zap, label: "XP", value: profile.xp.toLocaleString(), sub: `Role: ${profile.role}`, cls: "bg-violet-100 text-violet-800" },
+    { icon: Medal, label: "Exam countdown", value: daysLeft != null ? `${daysLeft} days` : "—", sub: profile.examDate ? new Date(profile.examDate).toLocaleDateString() : "Set exam date", cls: "bg-amber-100 text-amber-800" },
+  ] : stats;
   return (
     <div className="space-y-6">
       <div className="fade-up flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-sm font-medium text-zinc-500">Assalamu alaikum 👋</p>
+          <p className="text-sm font-medium text-zinc-500">Assalamu alaikum{profile?.name ? `, ${profile.name}` : ""} 👋</p>
           <h1 className="mt-0.5 text-3xl font-black tracking-tight sm:text-4xl">Your IELTS dashboard</h1>
         </div>
         <div className="flex gap-2">
-          <DemoBadge />
-          <span className="chip bg-white px-3.5 py-2 ring-1 ring-zinc-200"><CalendarDays size={14} className="text-emerald-700" /> Exam in 42 days</span>
+          {!profile && <DemoBadge />}
+          <span className="chip bg-white px-3.5 py-2 ring-1 ring-zinc-200"><CalendarDays size={14} className="text-emerald-700" /> {daysLeft != null ? `Exam in ${daysLeft} days` : "Exam in 42 days"}</span>
         </div>
       </div>
 
+      {profile && !complete && (
+        <div className="flex flex-wrap items-center gap-3 rounded-3xl bg-amber-50 p-5 ring-1 ring-amber-200">
+          <p className="text-sm leading-6 text-amber-900"><b>Finish your setup:</b> set target band + exam date so your plan and countdown are real.</p>
+          <Link href="/onboarding" className="btn ml-auto bg-pine-900 text-white">Complete onboarding</Link>
+        </div>
+      )}
       <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        {stats.map(({ icon: Icon, label, value, sub, cls }, i) => (
+        {liveStats.map(({ icon: Icon, label, value, sub, cls }, i) => (
           <div key={label} className="card card-hover fade-up p-5" style={{ animationDelay: `${i * 60}ms` }}>
             <span className={`grid h-10 w-10 place-items-center rounded-2xl ${cls}`}><Icon size={19} /></span>
             <p className="mt-3 text-xs font-bold uppercase tracking-wide text-zinc-500">{label}</p>
@@ -39,7 +56,7 @@ export default function Dashboard() {
       <section className="grid gap-4 lg:grid-cols-5">
         <div className="card p-6 lg:col-span-2">
           <SectionTitle>Band estimate</SectionTitle>
-          <div className="mt-3"><BandGauge /></div>
+          <div className="mt-3"><BandGauge target={profile?.targetBand ?? 7.5} /></div>
           <div className="mt-4 grid grid-cols-3 gap-2 text-center text-xs">
             {[["6.0", "2 wks ago"], ["6.5", "now"], ["7.5", "target"]].map(([v, l]) => (
               <div key={l} className="rounded-2xl bg-zinc-50 p-2.5"><p className="text-base font-black">{v}</p><p className="text-zinc-500">{l}</p></div>

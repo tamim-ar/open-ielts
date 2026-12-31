@@ -3,7 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   LayoutDashboard, CalendarRange, MonitorPlay, Dumbbell, PenLine, Mic, BookA,
-  Trophy, LibraryBig, HeartHandshake, Search, Flame, Zap, Target, Play,
+  Trophy, LibraryBig, HeartHandshake, UserRound, ShieldCheck, Search, Flame, Zap, Target, Play,
 } from "lucide-react";
 import { AuthButton } from "@/components/auth-button";
 
@@ -18,6 +18,8 @@ const nav = [
   { name: "Leaderboard", href: "/leaderboard", icon: Trophy },
   { name: "Resources", href: "/resources", icon: LibraryBig },
   { name: "Contribute", href: "/contribute", icon: HeartHandshake },
+  { name: "Profile", href: "/profile", icon: UserRound },
+  { name: "Admin", href: "/admin", icon: ShieldCheck },
 ];
 const mobileNav = [nav[0], nav[2], nav[3], nav[4], nav[6]];
 
