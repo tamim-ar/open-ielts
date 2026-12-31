@@ -1,11 +1,14 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import {
   LayoutDashboard, CalendarRange, MonitorPlay, Dumbbell, PenLine, Mic, BookA,
   Trophy, LibraryBig, HeartHandshake, UserRound, ShieldCheck, Search, Play,
 } from "lucide-react";
 import { AuthButton } from "@/components/auth-button";
+import { GITHUB_REPO, GithubIcon, StarOnGithub } from "@/components/github";
+import { Star } from "lucide-react";
 
 const nav = [
   { name: "Overview", href: "/dashboard", icon: LayoutDashboard },
@@ -35,7 +38,13 @@ function Logo({ dark = false }: { dark?: boolean }) {
   );
 }
 
-export function Shell({ children, isAdmin = false }: { children: React.ReactNode; isAdmin?: boolean }) {
+export function Shell({ children }: { children: React.ReactNode }) {
+  const [isAdmin, setIsAdmin] = useState(false);
+  useEffect(() => {
+    let live = true;
+    fetch("/api/me").then((r) => r.json()).then((d) => { if (live) setIsAdmin(d.role === "ADMIN"); }).catch(() => {});
+    return () => { live = false; };
+  }, []);
   const visibleNav = isAdmin ? [...nav, adminNavItem] : nav;
   const path = usePathname();
   const active = (href: string) => path === href || path.startsWith(href + "/");
@@ -47,7 +56,7 @@ export function Shell({ children, isAdmin = false }: { children: React.ReactNode
         <nav className="space-y-1 text-sm" aria-label="Primary">
           {visibleNav.map(({ name, href, icon: Icon }) => (
             <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}
-              className={`relative flex items-center gap-3 rounded-2xl px-3 py-2.5 font-medium transition ${active(href) ? "bg-white text-pine-900 shadow-lg" : "text-emerald-50/85 hover:bg-white/10 hover:text-white"}`}>
+              className={`relative flex items-center gap-3 rounded-2xl px-3 py-2.5 font-medium transition-colors duration-150 ${active(href) ? "bg-white text-pine-900 shadow-lg" : "text-emerald-50/85 hover:bg-white/10 hover:text-white"}`}>
               <Icon size={18} className={active(href) ? "text-emerald-700" : "text-emerald-300/80"} />
               {name}
               {active(href) && <span className="ml-auto h-2 w-2 rounded-full bg-amber-400" />}
@@ -60,11 +69,15 @@ export function Shell({ children, isAdmin = false }: { children: React.ReactNode
             <p className="mt-1.5 text-sm leading-6 text-emerald-100/85">Unlimited practice. Your real progress appears after you sign in and complete onboarding.</p>
             <Link href="/onboarding" className="btn mt-3 w-full bg-amber-400 text-pine-950">Complete onboarding</Link>
           </div>
+          <div className="flex gap-2 text-sm font-semibold">
+            <StarOnGithub className="btn flex-1 bg-white text-pine-950" />
+            <Link href="/contribute" className="btn flex-1 bg-white/10 text-white ring-1 ring-white/20">Contribute</Link>
+          </div>
         </div>
       </aside>
 
       <div className="min-w-0 flex-1">
-        <header className="sticky top-0 z-20 border-b border-zinc-200/60 bg-[#f4f6f2]/85 backdrop-blur-xl">
+        <header className="sticky top-0 z-20 border-b border-zinc-200/60 bg-[#f4f6f2]">
           <div className="flex items-center gap-2.5 px-4 py-3 sm:px-8">
             <span className="lg:hidden"><Logo dark /></span>
             <label className="relative ml-1 hidden max-w-sm flex-1 md:block">
@@ -74,6 +87,12 @@ export function Shell({ children, isAdmin = false }: { children: React.ReactNode
             </label>
             <span className="chip hidden bg-emerald-600 text-white xl:inline-flex">FREE FOREVER</span>
             <div className="ml-auto flex items-center gap-2">
+              <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer"
+                aria-label="Star Open IELTS on GitHub (opens in a new tab)"
+                className="btn bg-white text-zinc-900 ring-1 ring-zinc-200">
+                <GithubIcon size={16} /><Star size={14} className="text-amber-500" aria-hidden />
+                <span className="hidden sm:inline">Star</span>
+              </a>
               <Link href="/mock" className="btn hidden bg-pine-900 text-white sm:inline-flex"><Play size={15} /> Start mock</Link>
               <AuthButton />
             </div>
@@ -83,14 +102,17 @@ export function Shell({ children, isAdmin = false }: { children: React.ReactNode
         <main className="px-4 pb-28 pt-6 sm:px-8 sm:pt-8 lg:pb-10">{children}</main>
         <footer className="hidden px-8 pb-8 text-xs leading-5 text-zinc-500 lg:block">
           Not affiliated with IELTS, British Council, IDP or Cambridge. IELTS is a trademark of its owners.
-          Original content CC BY · Code MIT · Built in the open.
+          Original content CC BY · Code MIT · Built in the open on{" "}
+          <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" className="font-semibold text-emerald-700 hover:underline">
+            GitHub — tamim-ar/open-ielts
+          </a>{" "}· <Link href="/contribute" className="font-semibold text-emerald-700 hover:underline">Contribute</Link>
         </footer>
       </div>
 
-      <nav aria-label="Mobile" className="fixed inset-x-3 bottom-3 z-20 grid grid-cols-5 rounded-3xl bg-pine-950/95 p-1.5 shadow-2xl shadow-pine-950/30 backdrop-blur lg:hidden">
+      <nav aria-label="Mobile" className="fixed inset-x-3 bottom-3 z-20 grid grid-cols-5 rounded-3xl bg-pine-950 p-1.5 shadow-xl shadow-pine-950/25 lg:hidden">
         {mobileNav.map(({ name, href, icon: Icon }) => (
           <Link key={href} href={href} aria-current={active(href) ? "page" : undefined}
-            className={`flex flex-col items-center gap-0.5 rounded-2xl py-2 text-[10px] font-semibold transition ${active(href) ? "bg-amber-400 text-pine-950" : "text-emerald-50/80"}`}>
+            className={`flex flex-col items-center gap-0.5 rounded-2xl py-2 text-[10px] font-semibold transition-colors duration-150 ${active(href) ? "bg-amber-400 text-pine-950" : "text-emerald-50/80"}`}>
             <Icon size={19} />{name.replace("Full ", "")}
           </Link>
         ))}

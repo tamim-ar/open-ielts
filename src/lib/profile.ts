@@ -1,4 +1,5 @@
 import { cache } from "react";
+import { cookies } from "next/headers";
 import { count, desc, eq } from "drizzle-orm";
 import { auth } from "@/lib/auth/server";
 import { getDb } from "@/db";
@@ -22,6 +23,12 @@ export function isAdminEmail(email?: string | null) {
  * If no ADMIN_EMAILS is set, the very first user becomes ADMIN.
  */
 export const getCurrentProfile = cache(async (): Promise<Profile | null> => {
+  // Guest fast-path: no Neon Auth session cookie -> skip the remote
+  // session check entirely (biggest per-request latency for visitors).
+  try {
+    const jar = await cookies();
+    if (!jar.getAll().some((c) => c.name.includes("session_token"))) return null;
+  } catch { /* fall through to session check */ }
   let sessionUser: { id: string; email: string; name?: string | null; image?: string | null } | null = null;
   try {
     const { data } = await auth.getSession();

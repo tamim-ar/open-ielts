@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { desc, eq } from "drizzle-orm";
 import { getDb } from "@/db";
 import { attempts, tests, users, vocabProgress } from "@/db/schema";
@@ -23,16 +24,18 @@ const empty = (): UserStats => ({
 });
 
 /** Real stats from DB attempts/vocab_progress. Zeros when no DB / no attempts. */
-export async function getUserStats(userId: string | null | undefined): Promise<UserStats> {
+export const getUserStats = cache(async (userId: string | null | undefined): Promise<UserStats> => {
   const out = empty();
   if (!userId) return out;
   const db = getDb(); if (!db) return out;
   try {
-    const rows = await db.select({
+    const [rows, vocab] = await Promise.all([db.select({
       band: attempts.band, submittedAt: attempts.submittedAt,
       startedAt: attempts.startedAt, skill: tests.skill,
     }).from(attempts).leftJoin(tests, eq(attempts.testId, tests.id))
-      .where(eq(attempts.userId, userId));
+      .where(eq(attempts.userId, userId)),
+      db.select({ dueAt: vocabProgress.dueAt }).from(vocabProgress)
+        .where(eq(vocabProgress.userId, userId))]);
     out.totalAttempts = rows.length;
     const bands = rows.map((r) => r.band).filter((b): b is number => b != null);
     out.avgBand = bands.length ? bands.reduce((a, b) => a + b, 0) / bands.length : null;
@@ -49,17 +52,15 @@ export async function getUserStats(userId: string | null | undefined): Promise<U
       const bs = rows.filter((r) => (r.skill ?? "READING").toLowerCase() === key && r.band != null).map((r) => r.band as number);
       out.bySkill[key].avgBand = bs.length ? bs.reduce((a, b) => a + b, 0) / bs.length : null;
     }
-    const vocab = await db.select({ dueAt: vocabProgress.dueAt }).from(vocabProgress)
-      .where(eq(vocabProgress.userId, userId));
     out.vocabTotal = vocab.length;
     out.vocabDue = vocab.filter((v) => new Date(v.dueAt).getTime() <= Date.now()).length;
   } catch { return empty(); }
   return out;
-}
+});
 
 export type Leader = { id: string; name: string | null; email: string; xp: number; targetBand: number | null; streakDays: number };
 /** Real leaderboard from users.xp. Empty when no DB / no users. */
-export async function getLeaderboard(limit = 50): Promise<Leader[]> {
+export const getLeaderboard = cache(async (limit = 50): Promise<Leader[]> => {
   const db = getDb(); if (!db) return [];
   try {
     return await db.select({
@@ -67,4 +68,4 @@ export async function getLeaderboard(limit = 50): Promise<Leader[]> {
       xp: users.xp, targetBand: users.targetBand, streakDays: users.streakDays,
     }).from(users).orderBy(desc(users.xp)).limit(limit);
   } catch { return []; }
-}
+});

@@ -17,7 +17,7 @@ export function PageHead({ title, sub, action }: { title: string; sub: string; a
 export function Progress({ value, bar = "bg-emerald-500", h = "h-2.5" }: { value: number; bar?: string; h?: string }) {
   return (
     <div className={`${h} overflow-hidden rounded-full bg-zinc-100`} role="progressbar" aria-valuenow={value} aria-valuemin={0} aria-valuemax={100}>
-      <div className={`${h} rounded-full ${bar} transition-all duration-700`} style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
+      <div className={`${h} rounded-full ${bar} transition-[width] duration-500`} style={{ width: `${Math.min(100, Math.max(0, value))}%` }} />
     </div>
   );
 }
@@ -62,7 +62,7 @@ export function WeekChart({ data, dark = false }: { data?: { d: string; m: numbe
           <div key={i} className="group flex flex-1 flex-col items-center gap-2">
             <span className="text-[11px] font-semibold text-zinc-500 opacity-0 transition group-hover:opacity-100">{w.m}</span>
             <div
-              className={`w-full rounded-t-xl transition-all duration-500 group-hover:opacity-80 ${w.m === 0 ? "bg-zinc-200" : i === week.length - 1 ? "bg-amber-400" : dark ? "bg-pine-900" : "bg-emerald-500/85"}`}
+              className={`w-full rounded-t-xl transition-opacity duration-200 group-hover:opacity-80 ${w.m === 0 ? "bg-zinc-200" : i === week.length - 1 ? "bg-amber-400" : dark ? "bg-pine-900" : "bg-emerald-500/85"}`}
               style={{ height: `${w.m === 0 ? 6 : Math.max(10, (w.m / max) * 104)}px` }}
               title={`${w.d}: ${w.m} attempts`}
             />

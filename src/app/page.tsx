@@ -7,6 +7,7 @@ import { skills } from "@/lib/content";
 import { BandGauge, EmptyState, Progress, SectionTitle, TaskList, WeekChart } from "@/components/ui";
 import { getCurrentProfile } from "@/lib/profile";
 import { getUserStats } from "@/lib/stats";
+import { GITHUB_ISSUES, StarOnGithub } from "@/components/github";
 export const dynamic = "force-dynamic";
 
 const skillIcons = [Headphones, BookOpenCheck, PenLine, Mic];
@@ -37,8 +38,8 @@ export default async function Home() {
     <div className="space-y-10">
       <section className="fade-up relative overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-pine-950 via-pine-900 to-emerald-800 p-6 text-white shadow-2xl shadow-pine-900/25 sm:p-10">
         <div className="hero-grid absolute inset-0" aria-hidden />
-        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-amber-400/20 blur-3xl" aria-hidden />
-        <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-emerald-400/20 blur-3xl" aria-hidden />
+        <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(251,191,36,.25),transparent_70%)]" aria-hidden />
+        <div className="absolute -bottom-32 left-1/3 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(52,211,153,.25),transparent_70%)]" aria-hidden />
         <div className="relative grid items-center gap-10 lg:grid-cols-5">
           <div className="lg:col-span-3">
             <span className="chip bg-amber-400 text-pine-950"><Sparkles size={13} /> OPEN SOURCE · ৳0 FOREVER</span>
@@ -51,7 +52,8 @@ export default async function Home() {
             </p>
             <div className="mt-7 flex flex-wrap gap-3">
               <Link href="/dashboard" className="btn bg-amber-400 px-6 py-3 text-pine-950 shadow-lg shadow-amber-500/30">Open dashboard <ArrowRight size={16} /></Link>
-              <Link href="/practice/reading" className="btn bg-white/10 px-6 py-3 text-white ring-1 ring-white/30 backdrop-blur">Try a reading test</Link>
+              <Link href="/practice/reading" className="btn bg-white/10 px-6 py-3 text-white ring-1 ring-white/30">Try a reading test</Link>
+              <StarOnGithub className="btn bg-white px-6 py-3 text-zinc-900" />
             </div>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-emerald-100/85">
               {["No card required", "Guest practice", "Academic + General"].map((t) => (
@@ -60,7 +62,7 @@ export default async function Home() {
             </ul>
             <div className="mt-8 grid max-w-lg grid-cols-3 gap-3 text-center">
               {[["4", "skills"], ["12", "drill types"], ["৳0", "forever"]].map(([n, l]) => (
-                <div key={l} className="rounded-2xl bg-white/10 p-3.5 ring-1 ring-white/10 backdrop-blur">
+                <div key={l} className="rounded-2xl bg-white/10 p-3.5 ring-1 ring-white/10">
                   <p className="text-2xl font-black">{n}</p><p className="text-xs text-emerald-100/80">{l}</p>
                 </div>
               ))}
@@ -167,7 +169,11 @@ export default async function Home() {
         <div className="lg:col-span-2">
           <h2 className="text-2xl font-black tracking-tight">Questions, answered</h2>
           <p className="mt-2 leading-7 text-zinc-600">Built in the open by learners and teachers. If something is missing, you can contribute it.</p>
-          <Link href="/contribute" className="btn mt-4 bg-pine-900 text-white">Contribute content</Link>
+          <div className="mt-4 flex flex-wrap gap-2">
+            <Link href="/contribute" className="btn bg-pine-900 text-white">Contribute content</Link>
+            <StarOnGithub className="btn bg-white text-zinc-900 ring-1 ring-zinc-200" />
+            <a href={GITHUB_ISSUES} target="_blank" rel="noopener noreferrer" className="btn bg-white text-zinc-900 ring-1 ring-zinc-200">Open an issue</a>
+          </div>
         </div>
         <div className="space-y-3 lg:col-span-3">
           {faqs.map(([q, a]) => (

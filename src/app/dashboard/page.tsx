@@ -7,10 +7,9 @@ import { getLeaderboard, getUserStats } from "@/lib/stats";
 export const dynamic = "force-dynamic";
 
 export default async function Dashboard() {
-  const profile = await getCurrentProfile();
+  const [profile, leaders] = await Promise.all([getCurrentProfile(), getLeaderboard(5)]);
   const complete = profileComplete(profile);
   const stats = await getUserStats(profile?.id);
-  const leaders = (await getLeaderboard(5));
   const daysLeft = profile?.examDate ? Math.max(0, Math.ceil((new Date(profile.examDate).getTime() - Date.now()) / 86400000)) : null;
   const liveStats = [
     { icon: Target, label: "Target band", value: profile?.targetBand?.toFixed(1) ?? "—", sub: profile ? (complete ? `${profile.examType === "ACADEMIC" ? "Academic" : "General Training"} · ${profile.dailyMinutes} min/day` : "Finish onboarding to set target") : "Complete onboarding", cls: "bg-emerald-100 text-emerald-800" },

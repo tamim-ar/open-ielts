@@ -1,5 +1,6 @@
-import { GitPullRequest, HeartHandshake, PenLine, ShieldCheck, Users } from "lucide-react";
+import { CircleDot, GitFork, GitPullRequest, HeartHandshake, PenLine, ShieldCheck, Star, Users } from "lucide-react";
 import { PageHead } from "@/components/ui";
+import { GITHUB_FORK, GITHUB_ISSUES, GITHUB_PULLS, GITHUB_REPO, GithubIcon } from "@/components/github";
 
 const steps = [
   { icon: PenLine, title: "Write something original", desc: "A test, passage, cue card, essay prompt or word list. Never copy Cambridge, books or other sites." },
@@ -19,6 +20,24 @@ export default function Contribute() {
     <div className="space-y-8">
       <PageHead title="Contribute content"
         sub="Open IELTS grows because learners and teachers add original material. Your test could help thousands of students — free." />
+      <section className="rounded-3xl bg-zinc-950 p-6 text-white sm:p-8">
+        <p className="flex items-center gap-2 text-sm font-semibold text-zinc-300"><GithubIcon size={20} /> github.com/tamim-ar/open-ielts</p>
+        <h2 className="mt-2 text-2xl font-black tracking-tight">Star it, fork it, improve it</h2>
+        <p className="mt-2 max-w-2xl text-sm leading-6 text-zinc-300">
+          The whole site is open source. A star helps other learners find it; an issue or pull request makes it better.
+        </p>
+        <div className="mt-5 flex flex-wrap gap-2.5">
+          <a href={GITHUB_REPO} target="_blank" rel="noopener noreferrer" className="btn bg-amber-400 px-5 py-2.5 text-zinc-950"><Star size={16} aria-hidden /> Star on GitHub</a>
+          <a href={GITHUB_FORK} target="_blank" rel="noopener noreferrer" className="btn bg-white/10 px-5 py-2.5 text-white ring-1 ring-white/25"><GitFork size={16} aria-hidden /> Fork</a>
+          <a href={GITHUB_ISSUES} target="_blank" rel="noopener noreferrer" className="btn bg-white/10 px-5 py-2.5 text-white ring-1 ring-white/25"><CircleDot size={16} aria-hidden /> Issues</a>
+          <a href={GITHUB_PULLS} target="_blank" rel="noopener noreferrer" className="btn bg-white/10 px-5 py-2.5 text-white ring-1 ring-white/25"><GitPullRequest size={16} aria-hidden /> Pull requests</a>
+        </div>
+        <ol className="mt-6 grid gap-3 text-sm leading-6 text-zinc-300 sm:grid-cols-3">
+          <li><strong className="text-white">1. Fork</strong> the repo and clone your fork.</li>
+          <li><strong className="text-white">2. Add</strong> original content in <code className="rounded bg-white/10 px-1.5 py-0.5">/data</code> or fix code, then commit.</li>
+          <li><strong className="text-white">3. Open a PR</strong> — a reviewer checks it before merge.</li>
+        </ol>
+      </section>
       <section className="grid gap-4 md:grid-cols-3">
         {steps.map(({ icon: Icon, title, desc }, i) => (
           <article key={title} className="card card-hover fade-up p-6" style={{ animationDelay: `${i * 70}ms` }}>
